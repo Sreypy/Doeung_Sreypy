@@ -2,8 +2,15 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p class="footer-brand">Doeung Sreypy</p>
-      <p class="footer-sub">Web Developer & UI/UX Designer</p>
-      <p class="footer-tag">Passionate about creating exceptional digital experiences</p>
+      <p class="footer-sub">Full-Stack & Cross-Platform Mobile Developer</p>
+      <p class="footer-tag">Building thoughtful web and mobile experiences, from idea to deployment.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
       <p class="footer-copy">© {{ year }} Doeung Sreypy</p>
     </div>
   </footer>
@@ -37,5 +44,19 @@ const year = new Date().getFullYear()
   font-weight: 300;
   margin-bottom: 8px;
 }
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 20px 0;
+}
+.footer-links a {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--purple-500); }
 .footer-copy { font-size: 12px; color: var(--text-muted); }
 </style>

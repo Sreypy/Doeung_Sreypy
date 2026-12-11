@@ -7,8 +7,8 @@
       </div>
       <div class="about-grid">
         <div class="about-text">
-          <p>As a current student pursuing an Engineer's Degree in Information and Communication Engineering at the <strong>Institute of Technology of Cambodia</strong>, I've developed a strong foundation in both technical skills and design principles.</p>
-          <p>My passion lies in creating beautiful, functional websites that not only look great but provide exceptional user experiences. I specialize in building responsive websites using modern web technologies, ensuring every project works seamlessly across all devices.</p>
+          <p>I'm a 5th-year Computer Science engineering student at the <strong>Institute of Technology of Cambodia (ITC)</strong>, specializing in full-stack and cross-platform mobile development.</p>
+          <p>I enjoy building practical, user-focused applications across web and mobile, from responsive interfaces to backend services and data-driven features.</p>
           <p>What sets me apart is my love for learning and embracing challenges. I'm constantly exploring new technologies and design trends to deliver innovative solutions that exceed expectations.</p>
         </div>
         <div class="highlights">
@@ -35,7 +35,7 @@ const IconBolt = defineComponent({ render: () => h('svg', { width:20, height:20,
 const IconTarget = defineComponent({ render: () => h('svg', { width:20, height:20, viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', 'stroke-width':1.5 }, [h('circle', { cx:12, cy:12, r:10 }), h('circle', { cx:12, cy:12, r:6 }), h('circle', { cx:12, cy:12, r:2 })]) })
 
 const highlights = [
-  { title: 'Education', desc: "Engineer's Degree in Information and Communication Engineering at ITC (2022–present)", icon: IconBook },
+  { title: 'Education', desc: '5th-year Computer Science engineering student at ITC', icon: IconBook },
   { title: 'Fast Learner', desc: 'Quick to adapt and master new technologies, always staying ahead of industry trends', icon: IconBolt },
   { title: 'Challenge Lover', desc: 'Thrives on challenging tasks and complex problem-solving opportunities', icon: IconTarget },
 ]

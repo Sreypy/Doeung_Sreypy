@@ -17,25 +17,10 @@
           </div>
           <div class="skill-list">
             <div v-for="skill in category.skills" :key="skill.name" class="skill-item">
-              <span class="skill-logo" v-html="skill.logo"></span>
+              <span v-if="skill.logo" class="skill-logo" v-html="skill.logo"></span>
               <span class="skill-name">{{ skill.name }}</span>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="tools-row">
-        <p class="tools-label">Tools & Others</p>
-        <div class="tools-tags">
-          <span
-            v-for="tool in tools"
-            :key="tool.name"
-            class="tool-tag"
-            :style="{ background: tool.bg, color: tool.color, borderColor: tool.border }"
-          >
-            <span class="tool-logo" v-html="tool.logo"></span>
-            {{ tool.name }}
-          </span>
         </div>
       </div>
     </div>
@@ -46,8 +31,10 @@
 import { defineComponent, h } from 'vue'
 
 const IconCode    = defineComponent({ render: () => h('svg', { width:18, height:18, viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', 'stroke-width':2 }, [h('polyline',{points:'16 18 22 12 16 6'}), h('polyline',{points:'8 6 2 12 8 18'})]) })
-const IconPalette = defineComponent({ render: () => h('svg', { width:18, height:18, viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', 'stroke-width':2 }, [h('path',{d:'M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z'})]) })
 const IconServer  = defineComponent({ render: () => h('svg', { width:18, height:18, viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', 'stroke-width':2 }, [h('rect',{x:2,y:2,width:20,height:8,rx:2}), h('rect',{x:2,y:14,width:20,height:8,rx:2}), h('line',{x1:6,y1:6,x2:6.01,y2:6}), h('line',{x1:6,y1:18,x2:6.01,y2:18})]) })
+const IconCloud   = defineComponent({ render: () => h('svg', { width:18, height:18, viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', 'stroke-width':2 }, [h('path',{d:'M20 16.2A4.5 4.5 0 0 0 18.5 7.5 6 6 0 0 0 7 9a4 4 0 0 0 .5 8h12.5z'})]) })
+
+const badge = (label, color) => `<svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><rect width="32" height="32" rx="5" fill="${color}"/><text x="16" y="21" fill="#fff" font-family="Arial, sans-serif" font-size="${label.length > 2 ? 10 : 14}" font-weight="700" text-anchor="middle">${label}</text></svg>`
 
 const logos = {
   html: `<svg viewBox="0 0 32 32" width="20" height="20"><path fill="#E44D26" d="M5 3l1.8 20.1L16 26l9.2-2.9L27 3z"/><path fill="#F16529" d="M16 24.4V5.5H25l-1.6 17.8z"/><path fill="#EBEBEB" d="M16 13.5H11.5l-.3-3.5H16V6.5H8.1l.8 9H16zm0 7.4l-.1.1-3.8-1-.2-2.8H8.6l.5 5.5 6.9 1.9z"/><path fill="#fff" d="M16 13.5v3.5h4.1l-.4 4.4-3.7 1v3.6l6.9-1.9 1-10.6z"/></svg>`,
@@ -71,53 +58,47 @@ const logos = {
   vercel: `<svg viewBox="0 0 32 32" width="20" height="20"><path fill="#000" d="M16 3C8.8 3 3 8.8 3 16s5.8 13 13 13 13-5.8 13-13S23.2 3 16 3zm0 2.5c5.7 0 10.5 4.8 10.5 10.5s-4.8 10.5-10.5 10.5-10.5-4.8-10.5-10.5S10.3 5.5 16 5.5z"/><path fill="#fff" d="M16 9c-4.4 0-8 3.6-8 8s3.6 8 8 8h4v-4h-4c-4.4 0-8-3.6-8-8s3.6-8 8-8z"/></svg>`,
   apidog: `<svg viewBox="0 0 32 32" width="20" height="20"><path fill="#000" d="M16 3C8.8 3 3 8.8 3 16s5.8 13 13 13 13-5.8 13-13S23.2 3 16 3zm0 2.5c5.7 0 10.5 4.8 10.5 10.5s-4.8 10.5-10.5 10.5-10.5-4.8-10.5-10.5S10.3 5.5 16 5.5z"/><path fill="#000" d="M21.7 12H18v-1h6v1zm0 4h-6v-1h6v1z"/></svg>`,
 }
-  const skillCategories = [
+const skillCategories = [
   {
-    title: 'Frontend',
+    title: 'Mobile & Frontend',
     icon: IconCode,
     iconBg: '#EEEDFE',
     iconColor: '#534AB7',
     skills: [
-      { name: 'HTML & CSS',  logo: logos.html + logos.css },
-      { name: 'Next.js',     logo: logos.next },
-      { name: 'Vue.js',      logo: logos.vue },
-      { name: 'React.js',    logo: logos.react },
+      { name: 'Flutter', logo: logos.flutter },
+      { name: 'Dart', logo: badge('D', '#0175C2') },
+      { name: 'TypeScript', logo: badge('TS', '#3178C6') },
+      { name: 'JavaScript', logo: logos.js },
+      { name: 'HTML/CSS', logo: logos.html + logos.css },
+      { name: 'Figma', logo: logos.figma },
     ],
   },
   {
-    title: 'UI/UX Design',
-    icon: IconPalette,
-    iconBg: '#FBEAF0',
-    iconColor: '#8B1A3E',
-    skills: [
-      { name: 'Figma',             logo: logos.figma },
-      { name: 'Responsive Design', logo: logos.responsivedesign },
-      { name: 'Wireframing',       logo: logos.wireframing },
-      { name: 'Prototyping',       logo: logos.prototyping },
-    ],
-  },
-  {
-    title: 'Backend & Other',
+    title: 'Backend & Database',
     icon: IconServer,
     iconBg: '#EAF3DE',
     iconColor: '#3B6D11',
     skills: [
-      { name: 'Node.js',    logo: logos.node },
-      { name: 'NestJS',     logo: logos.nestjs },
-      { name: 'Spring Boot',logo: logos.springboot },
-      { name: 'REST API',   logo: logos.restapi },
+      { name: 'NestJS', logo: logos.nestjs },
+      { name: 'Python', logo: badge('Py', '#3776AB') },
+      { name: 'PostgreSQL', logo: badge('Pg', '#4169E1') },
+      { name: 'TypeORM', logo: badge('ORM', '#E83524') },
+      { name: 'REST APIs', logo: logos.restapi },
     ],
   },
-]
-
-const tools = [
-  { name: 'Git',     bg: '#FFF0EB', color: '#8B2500', border: '#F4C4B3', logo: logos.git },
-  { name: 'GitHub',  bg: '#F4F4F4', color: '#24292E', border: '#D0D7DE', logo: logos.github },
-  { name: 'Figma',   bg: '#FBEAF0', color: '#8B1A3E', border: '#F4C0D1', logo: logos.figma },
-  { name: 'VS Code', bg: '#E6F1FB', color: '#185FA5', border: '#B5D4F4', logo: logos.vscode },
-  { name: 'Flutter', bg: '#EAF3FE', color: '#0d4a8a', border: '#B5D4F4', logo: logos.flutter },
-  { name: 'Vercel', bg: '#E6F7F0', color: '#1a6645', border: '#9FE1CB', logo: logos.vercel },
-  { name: 'API Dog', bg: '#FFF4E8', color: '#8B4A00', border: '#FAC775', logo: logos.apidog },
+  {
+    title: 'Cloud & DevOps',
+    icon: IconCloud,
+    iconBg: '#FBEAF0',
+    iconColor: '#8B1A3E',
+    skills: [
+      { name: 'Render', logo: badge('R', '#18785E') },
+      { name: 'Docker', logo: badge('D', '#2496ED') },
+      { name: 'AWS (EC2, S3, RDS, VPC, Lambda)', logo: badge('AWS', '#232F3E') },
+      { name: 'Cloudinary', logo: badge('C', '#3448C5') },
+      { name: 'Git/GitHub', logo: logos.git + logos.github },
+    ],
+  },
 ]
 </script>
 
@@ -213,36 +194,6 @@ const tools = [
   color: var(--text-primary);
   font-weight: 400;
 }
-.tools-row {
-  padding: 28px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-.tools-label {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-.tools-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.tool-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  padding: 6px 13px;
-  border-radius: 20px;
-  border: 1px solid;
-  transition: transform 0.2s;
-}
-.tool-tag:hover { transform: translateY(-2px); }
-.tool-logo { display: flex; align-items: center; }
-.tool-logo :deep(svg) { border-radius: 3px; }
-
 @media (max-width: 900px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
 </style>

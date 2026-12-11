@@ -5,7 +5,7 @@
     <div class="container hero-inner">
 
       <div class="hero-text">
-        <p class="hero-eyebrow anim-slide-up" style="animation-delay: 0.1s">Web Developer · UI/UX Designer</p>
+        <p class="hero-eyebrow anim-slide-up" style="animation-delay: 0.1s">5th-Year Computer Science Student · Developer</p>
         <h1 class="hero-title anim-slide-up" style="animation-delay: 0.25s">
           Hello, I'm<br>
           <em class="hero-name">
@@ -13,8 +13,8 @@
           </em>
         </h1>
         <p class="hero-desc anim-slide-up" style="animation-delay: 0.4s">
-          Passionate about designing and building responsive websites with expertise in HTML, CSS, and JavaScript.
-          I focus on delivering seamless user experiences across all devices.
+          I'm a Computer Science engineering student at ITC specializing in full-stack and cross-platform mobile development.
+          I build user-focused web and mobile applications.
         </p>
         <div class="hero-ctas anim-slide-up" style="animation-delay: 0.55s">
           <a href="#portfolio" class="btn btn-primary">View My Projects</a>
@@ -35,7 +35,7 @@
                 <!-- Name plate at bottom -->
                 <div class="name-plate">
                   <p class="name-plate-name">Doeung Sreypy</p>
-                  <p class="name-plate-role">Web Developer · UI/UX</p>
+                  <p class="name-plate-role">Full-Stack · Mobile Developer</p>
                 </div>
               </div>
             </div>
